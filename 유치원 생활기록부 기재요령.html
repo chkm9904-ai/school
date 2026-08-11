@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유치원 학교생활기록부 기재 요령 안내</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        kinder: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .accordion-content.expanded {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <div class="bg-kinder-400 text-white p-2 rounded-lg">
+                        <i class="fa-solid fa-child-reaching text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl text-slate-800 tracking-tight">EduCare Records</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#principles" class="text-slate-600 hover:text-kinder-600 font-medium transition-colors">기본 원칙</a>
+                    <a href="#details" class="text-slate-600 hover:text-kinder-600 font-medium transition-colors">항목별 요령</a>
+                    <a href="#development" class="text-slate-600 hover:text-kinder-600 font-medium transition-colors">유아발달상황</a>
+                    <a href="#faq" class="text-slate-600 hover:text-kinder-600 font-medium transition-colors">자주 묻는 질문</a>
+                </nav>
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-500 hover:text-slate-700 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="bg-kinder-50 py-16 sm:py-24 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-64 h-64 bg-kinder-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-20 w-64 h-64 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <span class="text-kinder-600 font-semibold tracking-wider uppercase text-sm mb-4 block">Kindergarten Teacher's Guide</span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+                    유치원 학교생활기록부 <br class="hidden sm:block" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-kinder-500 to-orange-500">기재 요령 안내</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    유아의 성장과 발달을 객관적이고 긍정적인 시각으로 담아내는 방법. <br class="hidden sm:block">
+                    정확하고 내실 있는 생활기록부 작성을 위한 가이드라인을 제공합니다.
+                </p>
+                <a href="#details" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-kinder-500 hover:bg-kinder-600 md:py-4 md:text-lg md:px-10 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    기재 요령 살펴보기 <i class="fa-solid fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Basic Principles -->
+        <section id="principles" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-800">생활기록부 작성 기본 원칙</h2>
+                    <p class="mt-4 text-slate-500">모든 기재 항목에 공통으로 적용되는 핵심 원칙입니다.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">객관적 사실 위주</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            교사의 주관적 편견이나 선입견을 배제하고, 관찰된 <strong>구체적인 행동과 객관적 사실</strong>을 바탕으로 기재합니다.
+                        </p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">긍정적 발달 강조</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            유아의 단점보다는 <strong>성장과 발달의 긍정적인 측면, 잠재력, 변화된 모습</strong>을 중심으로 기술하여 성장을 지원합니다.
+                        </p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">개인정보 보호</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            가족 관계, 부모의 직업, 종교, 가정 형편 등 <strong>사적인 정보나 인권 침해 우려가 있는 내용</strong>은 절대 기재하지 않습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Guidelines Tabs -->
+        <section id="details" class="py-16 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-800">영역별 기재 요령</h2>
+                    <p class="mt-4 text-slate-500">각 영역별로 작성 시 유의해야 할 사항을 확인하세요.</p>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    <button class="tab-btn active px-6 py-3 rounded-full text-sm font-semibold transition-all bg-kinder-500 text-white shadow-md" data-target="tab-info">인적·학적사항</button>
+                    <button class="tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 shadow-sm border border-slate-200" data-target="tab-attendance">출결상황</button>
+                    <button class="tab-btn px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white text-slate-600 hover:bg-slate-100 shadow-sm border border-slate-200" data-target="tab-physical">신체발달상황</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10 min-h-[300px]">
+                    <!-- 1. 인적/학적사항 -->
+                    <div id="tab-info" class="tab-content active">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-address-card text-kinder-500"></i> 인적 및 학적사항
+                        </h3>
+                        <div class="space-y-6 text-slate-600">
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg mt-1"><i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg">성명 및 생년월일</h4>
+                                    <p class="mt-1">가족관계증명서 또는 주민등록등본과 일치하도록 정확하게 기재합니다.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg mt-1"><i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg">주소 및 보호자 성명</h4>
+                                    <p class="mt-1">학년도 말(2월 말) 기준으로 도로명 주소를 기재하며, 변경 사항이 있을 경우 증빙서류 확인 후 수정합니다.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg mt-1"><i class="fa-solid fa-check"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg">입학/졸업/수료</h4>
+                                    <p class="mt-1">연월일 및 해당 유치원명(원장 직인 포함)을 정확히 기재합니다. 전입, 전출 시에도 해당 날짜를 정확히 기록합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. 출결상황 -->
+                    <div id="tab-attendance" class="tab-content">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-calendar-check text-kinder-500"></i> 출결상황
+                        </h3>
+                        <div class="space-y-6 text-slate-600">
+                            <p class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg text-amber-800 mb-6">
+                                <strong>유의사항:</strong> 유치원의 수업일수는 관련 법령에 따라 원장이 정하며, 출결 마감은 학년도 종료일 기준입니다.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="border border-slate-200 rounded-xl p-5">
+                                    <h4 class="font-bold text-slate-800 mb-2">수업일수</h4>
+                                    <p class="text-sm">해당 학년도 유치원의 총 수업일수를 기재합니다. (유아별로 전출입 등에 따라 다를 수 있음)</p>
+                                </div>
+                                <div class="border border-slate-200 rounded-xl p-5">
+                                    <h4 class="font-bold text-slate-800 mb-2">출석일수</h4>
+                                    <p class="text-sm">실제 출석한 일수를 기재하며, 지각이나 조퇴는 결석으로 처리하지 않습니다.</p>
+                                </div>
+                                <div class="border border-slate-200 rounded-xl p-5">
+                                    <h4 class="font-bold text-slate-800 mb-2">결석일수</h4>
+                                    <p class="text-sm">질병, 미인정, 기타 결석 등을 합산하여 기재합니다.</p>
+                                </div>
+                                <div class="border border-slate-200 rounded-xl p-5">
+                                    <h4 class="font-bold text-slate-800 mb-2">특기사항</h4>
+                                    <p class="text-sm">장기결석(통상 연속 7일 이상) 등 특이한 출결 상황이 있는 경우 객관적 사유를 간략히 기재합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 신체발달상황 -->
+                    <div id="tab-physical" class="tab-content">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+                            <i class="fa-solid fa-ruler-combined text-kinder-500"></i> 신체발달상황
+                        </h3>
+                        <div class="space-y-6 text-slate-600">
+                            <div class="bg-slate-50 p-6 rounded-xl">
+                                <h4 class="font-bold text-slate-800 text-lg mb-3">검사 기준일 및 기재 방법</h4>
+                                <ul class="list-disc list-inside space-y-2 ml-2">
+                                    <li>매 학년도 신체검사(건강검진)를 실시한 날짜(연월일)를 기재합니다.</li>
+                                    <li><strong>키(신장)와 몸무게(체중)</strong>를 측정하여 소수점 첫째 자리까지 정확하게 기록합니다. (예: 105.2cm / 18.5kg)</li>
+                                    <li>유아의 성장 발달 곡선을 파악할 수 있도록 1년 단위로 측정값을 기재하는 것을 원칙으로 합니다.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-50 p-6 rounded-xl border border-red-100">
+                                <h4 class="font-bold text-red-800 text-lg mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> 지양해야 할 표현
+                                </h4>
+                                <p class="text-red-700">비만, 저체중 등 의학적 진단이 필요한 주관적 평가는 기재하지 않으며, 단순 수치(키, 몸무게)만을 객관적으로 기록합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Child Development (Nuri Curriculum) -->
+        <section id="development" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="bg-kinder-100 text-kinder-700 px-3 py-1 rounded-full text-sm font-bold tracking-wide">가장 중요한 작성 항목</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-4">유아발달상황 (누리과정 5개 영역)</h2>
+                    <p class="mt-4 text-slate-500 max-w-2xl mx-auto">
+                        만 3~5세 누리과정의 5개 영역을 바탕으로, 1년간의 관찰 내용을 종합하여 구체적이고 긍정적인 문장으로 서술합니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Nuri Area 1 -->
+                    <div class="border-l-4 border-rose-400 bg-white shadow-sm rounded-r-xl p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center"><i class="fa-solid fa-person-running"></i></div>
+                            <h3 class="text-xl font-bold text-slate-800">신체운동·건강</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">감각 능력, 신체 조절 및 기본 운동 능력, 건강하고 안전한 생활 습관을 관찰합니다.</p>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <span class="text-xs font-bold text-green-600 mb-1 block">모범 예시</span>
+                            <p class="text-sm text-slate-700">"다양한 신체 활동에 자발적으로 참여하며, 대소근육을 조절하여 도구를 바르게 사용할 수 있음. 식사 시 골고루 먹으려는 태도를 보임."</p>
+                        </div>
+                    </div>
+
+                    <!-- Nuri Area 2 -->
+                    <div class="border-l-4 border-amber-400 bg-white shadow-sm rounded-r-xl p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-comments"></i></div>
+                            <h3 class="text-xl font-bold text-slate-800">의사소통</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">일상생활에서 듣고 말하기, 바른 언어 습관, 책과 이야기 즐기기 등을 관찰합니다.</p>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <span class="text-xs font-bold text-green-600 mb-1 block">모범 예시</span>
+                            <p class="text-sm text-slate-700">"자신의 생각과 느낌을 상황에 맞게 적절한 단어로 표현하며, 친구의 이야기를 주의 깊게 듣고 공감하는 능력이 뛰어남."</p>
+                        </div>
+                    </div>
+
+                    <!-- Nuri Area 3 -->
+                    <div class="border-l-4 border-emerald-400 bg-white shadow-sm rounded-r-xl p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-users"></i></div>
+                            <h3 class="text-xl font-bold text-slate-800">사회관계</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">자신에 대한 존중, 타인과의 배려 및 협력, 사회적 가치 인식 등을 관찰합니다.</p>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <span class="text-xs font-bold text-green-600 mb-1 block">모범 예시</span>
+                            <p class="text-sm text-slate-700">"놀이 중에 갈등이 생겼을 때 대화로 양보하고 타협하려 노력하며, 친구들을 배려하여 협동 놀이를 이끄는 리더십을 보임."</p>
+                        </div>
+                    </div>
+
+                    <!-- Nuri Area 4 -->
+                    <div class="border-l-4 border-purple-400 bg-white shadow-sm rounded-r-xl p-6 hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-palette"></i></div>
+                            <h3 class="text-xl font-bold text-slate-800">예술경험</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">아름다움 찾아보기, 창의적으로 표현하기, 예술 감상하기 등을 관찰합니다.</p>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <span class="text-xs font-bold text-green-600 mb-1 block">모범 예시</span>
+                            <p class="text-sm text-slate-700">"다양한 미술 재료를 활용하여 자신의 상상력을 창의적으로 표현하기를 즐기며, 음악에 맞춰 리듬감 있게 몸을 움직이는 것을 좋아함."</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Nuri Area 5 -->
+                    <div class="border-l-4 border-blue-400 bg-white shadow-sm rounded-r-xl p-6 hover:shadow-md transition md:col-span-1 lg:col-span-2 lg:w-1/2 lg:mx-auto">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <h3 class="text-xl font-bold text-slate-800">자연탐구</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">탐구하는 태도, 수학적/과학적 탐구, 자연과 더불어 살기 등을 관찰합니다.</p>
+                        <div class="bg-slate-50 rounded-lg p-4">
+                            <span class="text-xs font-bold text-green-600 mb-1 block">모범 예시</span>
+                            <p class="text-sm text-slate-700">"주변의 동식물에 호기심이 많고 관찰하는 것을 즐기며, 일상생활 속에서 수와 모양의 패턴을 발견하고 분류하는 능력이 우수함."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Good/Bad Examples Compare -->
+                <div class="mt-16 bg-slate-800 rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6 text-center">📝 작성 시 흔히 하는 실수 (비교 예시)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-700 p-6 rounded-xl border border-slate-600">
+                            <div class="flex items-center gap-2 mb-3 text-red-400">
+                                <i class="fa-solid fa-xmark text-xl"></i> <span class="font-bold">이렇게 쓰면 안 돼요 (지양)</span>
+                            </div>
+                            <ul class="list-disc list-inside space-y-3 text-slate-300 text-sm">
+                                <li>"친구들과 자주 싸우며 양보를 하지 않음." <br><span class="text-xs text-slate-400 ml-4">- 단점 및 부정적 시각 위주의 서술</span></li>
+                                <li>"아빠가 의사라 그런지 똑똑함." <br><span class="text-xs text-slate-400 ml-4">- 부모 직업 등 개인정보 노출</span></li>
+                                <li>"착하고 예쁨. 그림을 잘 그림." <br><span class="text-xs text-slate-400 ml-4">- 지나치게 추상적이고 모호한 표현</span></li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-700 p-6 rounded-xl border border-slate-600">
+                            <div class="flex items-center gap-2 mb-3 text-green-400">
+                                <i class="fa-solid fa-check text-xl"></i> <span class="font-bold">이렇게 써주세요 (권장)</span>
+                            </div>
+                            <ul class="list-disc list-inside space-y-3 text-slate-300 text-sm">
+                                <li>"자신의 의견을 강하게 표현하는 편이며, 규칙을 통해 타협하는 방법을 배워가고 있음." <br><span class="text-xs text-slate-400 ml-4">- 성장 과정을 긍정적으로 서술</span></li>
+                                <li>"새로운 환경에 대한 탐구심이 높고, 문제 해결 상황에서 창의적인 아이디어를 냄." <br><span class="text-xs text-slate-400 ml-4">- 객관적 관찰 내용 서술</span></li>
+                                <li>"그림 도구를 활용해 사람의 표정을 디테일하게 표현하는 능력이 돋보임." <br><span class="text-xs text-slate-400 ml-4">- 구체적인 행동 기반 서술</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16 bg-slate-50 border-t border-slate-200">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-800">자주 묻는 질문 (FAQ)</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <button class="accordion-btn w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-slate-800">Q. 중간에 퇴소(자퇴)하는 유아의 생활기록부도 작성해야 하나요?</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content bg-slate-50 px-6">
+                            <p class="py-4 text-slate-600 text-sm">
+                                네, 작성해야 합니다. 재원한 기간 동안의 출결상황 및 관찰된 발달상황을 기준으로 작성하여 보관하며, 추후 다른 유치원이나 어린이집으로 전출갈 경우 해당 기록을 송부해야 합니다.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <button class="accordion-btn w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-slate-800">Q. 유아발달상황 작성 시 분량 제한이 있나요?</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content bg-slate-50 px-6">
+                            <p class="py-4 text-slate-600 text-sm">
+                                시스템상 글자 수 제한이 있을 수 있으나, 일반적으로 영역별로 핵심적인 발달 상황을 2~3문장 내외로 명확하고 구체적으로 기술하는 것을 권장합니다. 너무 길거나 추상적인 서술보다는 임팩트 있는 객관적 서술이 좋습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <button class="accordion-btn w-full text-left p-6 flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-slate-800">Q. 특수교육대상 유아의 기록은 어떻게 하나요?</span>
+                            <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content bg-slate-50 px-6">
+                            <p class="py-4 text-slate-600 text-sm">
+                                개별화교육계획(IEP)에 따른 성취 정도 및 발달 상황을 중심으로 기재하며, 장애로 인한 직접적인 단점 부각보다는 지원을 통한 성장과 발달, 긍정적 변화에 초점을 맞추어 작성합니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-slate-400 text-sm text-center md:text-left mb-4 md:mb-0">
+                <p>&copy; 2026 유치원 생활기록부 기재 요령 안내. All rights reserved.</p>
+                <p class="mt-1 text-xs">본 가이드라인은 교육부의 유치원 생활기록부 작성 지침을 바탕으로 구성되었습니다.</p>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-globe"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tab Switching Logic
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active classes from all buttons and set default style
+                    tabBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-kinder-500', 'text-white');
+                        b.classList.add('bg-white', 'text-slate-600');
+                    });
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active', 'bg-kinder-500', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-600');
+
+                    // Hide all tab contents
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+
+                    // Show target tab content
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // Accordion Logic for FAQ
+            const accBtns = document.querySelectorAll('.accordion-btn');
+            accBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    // Toggle current content
+                    if (content.classList.contains('expanded')) {
+                        content.classList.remove('expanded');
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        // Close all others first
+                        document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('expanded'));
+                        document.querySelectorAll('.accordion-btn i').forEach(i => i.style.transform = 'rotate(0deg)');
+                        
+                        // Open clicked one
+                        content.classList.add('expanded');
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
